@@ -1,0 +1,23 @@
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: tt_diagnostics_web
+    restart: unless-stopped
+    ports:
+      - "8001:8080"
+    volumes:
+      # Mount the project code for live development & hot-reloading
+      - ./store:/app
+      # Preserve uploaded media files
+      - ./store/media:/app/media
+      # Persist SQLite database
+      - ./store/db.sqlite3:/app/db.sqlite3
+    environment:
+      - DEBUG=True
+      - PYTHONUNBUFFERED=1
+      - DJANGO_SETTINGS_MODULE=store.settings
+    command: >
+      sh -c "python manage.py migrate &&
+             python manage.py runserver 0.0.0.0:8080"
