@@ -1,0 +1,520 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}TT Diagnostics Company Limited{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --primary-dark: #1a252f;
+            --accent: #3498db;
+            --accent-hover: #2980b9;
+            --success: #2ecc71;
+            --danger: #e74c3c;
+            --text-dark: #2d3748;
+            --text-muted: #718096;
+            --bg-light: #F5F7FA;
+            --card-bg: #ffffff;
+            --border: #e2e8f0;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.08), 0 2px 4px -2px rgba(0, 0, 0, 0.04);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Prompt', 'Segoe UI', Tahoma, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Header & Navigation */
+        header {
+            background: linear-gradient(135deg, #1e293b 0%, #2c3e50 100%);
+            color: white;
+            padding: 16px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-decoration: none;
+            color: white;
+        }
+
+        .logo-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+            flex-shrink: 0;
+        }
+
+        .logo-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .logo h1 {
+            font-size: 20px;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .logo p {
+            font-size: 12.5px;
+            color: #94a3b8;
+            font-weight: 300;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        nav a {
+            color: #e2e8f0;
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 14.5px;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        nav a:hover {
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        nav a.active {
+            color: #ffffff;
+            background: #3498db;
+            font-weight: 600;
+            box-shadow: 0 2px 8px rgba(52, 152, 219, 0.4);
+        }
+
+        .nav-admin-btn {
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            color: #ffffff !important;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+
+        .nav-admin-btn:hover {
+            background: rgba(255, 255, 255, 0.22);
+        }
+
+        .nav-add-btn {
+            background: #2ecc71 !important;
+            color: #ffffff !important;
+            font-weight: 600;
+        }
+
+        .nav-logout-btn {
+            color: #fca5a5 !important;
+            background: rgba(239, 68, 68, 0.2);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+        }
+
+        .nav-logout-btn:hover {
+            background: #ef4444 !important;
+            color: #ffffff !important;
+        }
+
+        /* Flash Message Notifications */
+        .toast-messages {
+            max-width: 1200px;
+            margin: 20px auto 0;
+            padding: 0 20px;
+        }
+
+        .alert-box {
+            padding: 14px 20px;
+            border-radius: 10px;
+            margin-bottom: 12px;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: var(--shadow);
+            animation: fadeIn 0.3s ease;
+        }
+
+        .alert-box.success {
+            background: #dcfce7;
+            color: #15803d;
+            border: 1px solid #bbf7d0;
+        }
+
+        .alert-box.error {
+            background: #fee2e2;
+            color: #b91c1c;
+            border: 1px solid #fca5a5;
+        }
+
+        .alert-box.info {
+            background: #e0f2fe;
+            color: #0369a1;
+            border: 1px solid #bae6fd;
+        }
+
+        /* Main Container */
+        main.main-content {
+            flex: 1;
+            width: 100%;
+        }
+
+        /* Footer */
+        footer {
+            background: #1e293b;
+            color: #cbd5e1;
+            padding: 40px 20px 24px;
+            margin-top: 60px;
+            border-top: 1px solid #334155;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 30px;
+        }
+
+        .footer-col h3 {
+            color: #ffffff;
+            font-size: 18px;
+            margin-bottom: 16px;
+            font-weight: 600;
+        }
+
+        .footer-col p {
+            font-size: 13.5px;
+            line-height: 1.7;
+            color: #94a3b8;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #94a3b8;
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.2s;
+        }
+
+        .footer-links a:hover {
+            color: #3498db;
+            text-decoration: underline;
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-top: 20px;
+            border-top: 1px solid #334155;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 14px;
+            font-size: 13px;
+            color: #64748b;
+        }
+
+        .admin-footer-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            color: #94a3b8;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            padding: 6px 14px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 12.5px;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .admin-footer-btn:hover {
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.12);
+            border-color: rgba(255, 255, 255, 0.25);
+        }
+
+        .admin-footer-btn .key-icon {
+            color: #f59e0b;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 16px 20px;
+            }
+            .footer-container {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+        }
+    </style>
+    {% block extra_head %}{% endblock %}
+</head>
+<body>
+
+<header>
+    <a href="{% url 'home' %}" class="logo">
+        <div class="logo-icon">
+            <img src="{% static 'images/logo-tt.webp' %}" alt="TT Diagnostics Logo">
+        </div>
+        <div>
+            <h1>TT Diagnostics Company Limited</h1>
+            <p>Medical Diagnostic Solutions</p>
+        </div>
+    </a>
+
+    <nav>
+        <a href="{% url 'home' %}" class="{% if current_page == 'home' %}active{% endif %}">หน้าแรก</a>
+        <a href="{% url 'products' %}" class="{% if current_page == 'products' %}active{% endif %}">สินค้า</a>
+        <a href="{% url 'about' %}" class="{% if current_page == 'about' %}active{% endif %}">เกี่ยวกับเรา</a>
+        <a href="{% url 'contact' %}" class="{% if current_page == 'contact' %}active{% endif %}">ติดต่อเรา</a>
+
+        {% if user.is_authenticated and user.is_staff %}
+            <a href="{% url 'admin_add_product' %}" class="nav-add-btn {% if current_page == 'admin_add_product' %}active{% endif %}">+ เพิ่มสินค้า</a>
+            <a href="/admin/" class="nav-admin-btn" title="ระบบ Django Admin">แอดมิน ({{ user.username }})</a>
+            <a href="{% url 'admin_logout' %}" class="nav-logout-btn">ออกจากระบบ</a>
+        {% endif %}
+    </nav>
+</header>
+
+{% if messages %}
+<div class="toast-messages">
+    {% for message in messages %}
+        <div class="alert-box {% if message.tags %}{{ message.tags }}{% else %}info{% endif %}">
+            <span>{{ message }}</span>
+        </div>
+    {% endfor %}
+</div>
+{% endif %}
+
+<main class="main-content">
+    {% block content %}{% endblock %}
+</main>
+
+<footer>
+    <div class="footer-container">
+        <div class="footer-col">
+            <h3>TT Diagnostics Company Limited</h3>
+            <p>ผู้นำเข้าและจัดจำหน่ายเครื่องมือแพทย์ ชุดตรวจวินิจฉัยทางการแพทย์ (Medical Diagnostic Rapid Tests) ได้รับมาตรฐานระดับสากล สำหรับโรงพยาบาล คลินิก และห้องปฏิบัติการทางการแพทย์</p>
+        </div>
+        <div class="footer-col">
+            <h3>เมนูด่วน</h3>
+            <ul class="footer-links">
+                <li><a href="{% url 'home' %}">หน้าแรก (Home)</a></li>
+                <li><a href="{% url 'products' %}">รายการสินค้าทั้งหมด (Products)</a></li>
+                <li><a href="{% url 'about' %}">เกี่ยวกับเรา (About Us)</a></li>
+                <li><a href="{% url 'contact' %}">ติดต่อเรา (Contact Us)</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h3>ข้อมูลติดต่อ</h3>
+            <p><strong>บริษัท ทีที ไดแอกโนสติกส์ จำกัด</strong></p>
+            <p style="margin-top: 6px;"><strong>ที่อยู่:</strong> 599/294 หมู่ 10 ต.ขามใหญ่ อ.เมือง จ.อุบลราชธานี 34000</p>
+            <p style="margin-top: 6px;"><strong>โทร:</strong> 094-278-1117 (นุช), 061-958-5460 (ชมพู่)</p>
+            <p style="margin-top: 6px;"><strong>อีเมล:</strong> ttdiag2025@gmail.com</p>
+            <p style="margin-top: 6px;"><strong>เวลาทำการ:</strong> จันทร์ - ศุกร์ 08:30 - 17:30 น.</p>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2026 TT Diagnostics Company Limited. All rights reserved.</p>
+        <div>
+            {% if user.is_authenticated and user.is_staff %}
+                <a href="{% url 'admin_add_product' %}" class="admin-footer-btn" style="color: #34d399;">
+                    <svg class="key-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="7.5" cy="15.5" r="5.5"></circle>
+                        <path d="m21 2-9.6 9.6"></path>
+                        <path d="m15.5 7.5 2.5 2.5"></path>
+                        <path d="m18 5 2.5 2.5"></path>
+                    </svg>
+                    <span>ระบบจัดการแอดมิน ({{ user.username }})</span>
+                </a>
+            {% else %}
+                <a href="{% url 'admin_login' %}" class="admin-footer-btn" title="เข้าสู่ระบบผู้ดูแลระบบ">
+                    <svg class="key-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="7.5" cy="15.5" r="5.5"></circle>
+                        <path d="m21 2-9.6 9.6"></path>
+                        <path d="m15.5 7.5 2.5 2.5"></path>
+                        <path d="m18 5 2.5 2.5"></path>
+                    </svg>
+                    <span>เข้าสู่ระบบแอดมิน</span>
+                </a>
+            {% endif %}
+        </div>
+    </div>
+</footer>
+
+<!-- Order Contact Modal (opened by any .btn-buy) -->
+<style>
+    .oc-overlay { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.6); backdrop-filter: blur(4px);
+        display: none; align-items: center; justify-content: center; z-index: 2000; padding: 20px; }
+    .oc-overlay.show { display: flex; animation: ocFade 0.2s ease; }
+    .oc-modal { background: #fff; border-radius: 14px; width: 100%; max-width: 460px; overflow: hidden;
+        box-shadow: 0 24px 48px rgba(0,0,0,0.25); animation: ocPop 0.25s ease; max-height: 92vh; overflow-y: auto; }
+    .oc-header { background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%); color: #fff; padding: 18px 22px;
+        display: flex; justify-content: space-between; align-items: center; }
+    .oc-header h3 { font-size: 1.15rem; margin: 0; }
+    .oc-close { background: none; border: none; color: #fff; font-size: 1.7rem; cursor: pointer; line-height: 1; }
+    .oc-body { padding: 20px 22px; }
+    .oc-product { background: #eff6ff; border-left: 4px solid #3498db; padding: 12px 14px; border-radius: 8px; margin-bottom: 16px; }
+    .oc-product small { display: block; color: #64748b; font-size: 12px; margin-bottom: 3px; }
+    .oc-product strong { color: #1e293b; font-size: 14.5px; }
+    .oc-product .oc-price { color: #e74c3c; font-weight: 700; margin-top: 4px; }
+    .oc-list { list-style: none; margin: 0; padding: 0; }
+    .oc-list li { display: flex; gap: 12px; padding: 10px 0; border-bottom: 1px solid #f1f5f9; align-items: flex-start; }
+    .oc-list li:last-child { border-bottom: none; }
+    .oc-icon { width: 36px; height: 36px; border-radius: 50%; background: #f1f5f9; display: flex;
+        align-items: center; justify-content: center; flex-shrink: 0; font-size: 16px; }
+    .oc-label { display: block; font-size: 12px; color: #94a3b8; }
+    .oc-list a { color: #1e293b; font-weight: 600; text-decoration: none; }
+    .oc-list a:hover { color: #3498db; }
+    .oc-list p { margin: 0; font-size: 14px; color: #334155; }
+    .oc-footer { padding: 0 22px 22px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .oc-btn { display: block; text-align: center; padding: 11px; border-radius: 8px; font-weight: 600;
+        text-decoration: none; font-size: 14px; }
+    .oc-btn-call { background: #2ecc71; color: #fff; }
+    .oc-btn-call:hover { background: #27ae60; }
+    .oc-btn-quote { background: #fff; color: #2c3e50; border: 1.5px solid #cbd5e1; }
+    .oc-btn-quote:hover { border-color: #3498db; color: #3498db; }
+    @keyframes ocFade { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes ocPop { from { transform: scale(0.94); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+</style>
+
+<div class="oc-overlay" id="order-contact-modal" aria-hidden="true">
+    <div class="oc-modal" role="dialog" aria-labelledby="oc-title">
+        <div class="oc-header">
+            <h3 id="oc-title">ติดต่อสั่งซื้อสินค้า</h3>
+            <button type="button" class="oc-close" id="oc-close" aria-label="ปิด">&times;</button>
+        </div>
+        <div class="oc-body">
+            <div class="oc-product">
+                <small>สินค้าที่สนใจ</small>
+                <strong id="oc-product-name"></strong>
+            </div>
+            <ul class="oc-list">
+                <li>
+                    <div class="oc-icon">📞</div>
+                    <div>
+                        <span class="oc-label">เบอร์โทรศัพท์ (ติดต่อสั่งซื้อ)</span>
+                        <p><a href="tel:0942781117">094-278-1117</a> (นุช)</p>
+                        <p><a href="tel:0619585460">061-958-5460</a> (ชมพู่)</p>
+                    </div>
+                </li>
+                <li>
+                    <div class="oc-icon">✉️</div>
+                    <div>
+                        <span class="oc-label">อีเมล</span>
+                        <p><a href="mailto:ttdiag2025@gmail.com" id="oc-mail">ttdiag2025@gmail.com</a></p>
+                    </div>
+                </li>
+                <li>
+                    <div class="oc-icon">🚚</div>
+                    <div>
+                        <span class="oc-label">ที่อยู่จัดส่งสินค้า</span>
+                        <p>บริษัท ทีที ไดแอกโนสติกส์ จำกัด<br>599/294 หมู่ 10 ต.ขามใหญ่ อ.เมือง จ.อุบลราชธานี 34000</p>
+                    </div>
+                </li>
+                <li>
+                    <div class="oc-icon">🧾</div>
+                    <div>
+                        <span class="oc-label">ที่อยู่เปิดบิล / ใบกำกับภาษี</span>
+                        <p>บริษัท ทีที ไดแอกโนสติกส์ จำกัด (สำนักงานใหญ่)<br>599/294 หมู่ 10 ต.ขามใหญ่ อ.เมือง จ.อุบลราชธานี 34000<br>เลขประจำตัวผู้เสียภาษี: 0345568003952<br>โทร: <a href="tel:0625958589">062-595-8589</a></p>
+                    </div>
+                </li>
+                <li>
+                    <div class="oc-icon">🕘</div>
+                    <div>
+                        <span class="oc-label">เวลาทำการ</span>
+                        <p>จันทร์ - ศุกร์: 08:30 - 17:30 น.</p>
+                    </div>
+                </li>
+            </ul>
+        </div>
+        <div class="oc-footer">
+            <a class="oc-btn oc-btn-call" href="tel:0942781117">📞 โทรสั่งซื้อ</a>
+            <a class="oc-btn oc-btn-quote" href="{% url 'contact' %}">ขอใบเสนอราคา</a>
+        </div>
+    </div>
+</div>
+
+<script>
+    (function () {
+        const modal = document.getElementById('order-contact-modal');
+        const nameEl = document.getElementById('oc-product-name');
+        const mailEl = document.getElementById('oc-mail');
+
+        function openModal(card) {
+            const name = card ? (card.querySelector('.product-title')?.textContent || '').trim() : '';
+            nameEl.textContent = name || '-';
+            mailEl.href = 'mailto:ttdiag2025@gmail.com?subject=' + encodeURIComponent('สอบถาม/สั่งซื้อ: ' + name);
+            modal.classList.add('show');
+            modal.setAttribute('aria-hidden', 'false');
+        }
+        function closeModal() {
+            modal.classList.remove('show');
+            modal.setAttribute('aria-hidden', 'true');
+        }
+
+        document.addEventListener('click', function (e) {
+            const btn = e.target.closest('.btn-buy');
+            if (btn) { e.preventDefault(); openModal(btn.closest('.product-card')); }
+        });
+        document.getElementById('oc-close').addEventListener('click', closeModal);
+        modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeModal(); });
+    })();
+</script>
+
+{% block extra_js %}{% endblock %}
+
+</body>
+</html>

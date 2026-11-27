@@ -1,0 +1,527 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TT Diagnostics Company Limited</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #F5F5F2;
+            color: #333;
+        }
+
+        /* ส่วนหัว / Navigation */
+        header {
+            background-color: #2c3e50;
+            color: white;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo img {
+            width: 70px;
+            height: 70px;
+            object-fit: contain;
+            background: white;
+            border-radius: 50%;
+            padding: 5px;
+        }
+
+        .logo h1 {
+            margin: 0;
+            font-size: 26px;
+        }
+
+        .logo p {
+            margin-top: 5px;
+            font-size: 14px;
+            color: #ddd;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: bold;
+            transition: color 0.2s;
+        }
+
+        nav a:hover {
+            color: #3498db;
+            text-decoration: underline;
+        }
+
+        /* Banner Hero */
+        .hero {
+            background-color: #3498db;
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .hero h2 {
+            font-size: 2rem;
+            margin-bottom: 8px;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            opacity: 0.95;
+        }
+
+        /* คอนเทนต์หลัก */
+        .container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        /* ตารางสินค้า */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 24px;
+        }
+
+        /* การ์ดสินค้า */
+        .product-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            text-align: center;
+            padding: 20px;
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 200px;
+            background-color: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+            font-weight: bold;
+            border-radius: 6px;
+            margin-bottom: 15px;
+            overflow: hidden;
+        }
+
+        .product-image img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        .product-title {
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            color: #2c3e50;
+            line-height: 1.4;
+            min-height: 48px;
+        }
+
+        .product-price {
+            color: #e74c3c;
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .btn-buy {
+            background-color: #2ecc71;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1rem;
+            width: 100%;
+            transition: background-color 0.2s;
+        }
+
+        .btn-buy:hover {
+            background-color: #27ae60;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 50px;
+        }
+        /* Contact Modal */
+        .modal-overlay {
+            position: fixed; inset: 0;
+            background: rgba(20, 30, 40, 0.6);
+            backdrop-filter: blur(4px);
+            display: none; align-items: center; justify-content: center;
+            z-index: 1000; padding: 20px;
+        }
+        .modal-overlay.show { display: flex; animation: fadeIn 0.2s ease; }
+        .modal {
+            background: white; border-radius: 12px; width: 100%; max-width: 440px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.25); overflow: hidden;
+            animation: popIn 0.25s ease;
+        }
+        .modal-header {
+            background: #2c3e50; color: white; padding: 18px 22px;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .modal-header h3 { font-size: 1.2rem; }
+        .modal-close {
+            background: none; border: none; color: white; font-size: 1.6rem;
+            cursor: pointer; line-height: 1;
+        }
+        .modal-body { padding: 22px; }
+        .modal-product {
+            background: #eaf4fc; border-left: 4px solid #3498db; padding: 12px 14px;
+            border-radius: 6px; margin-bottom: 18px;
+        }
+        .modal-product small { color: #666; display: block; margin-bottom: 4px; }
+        .modal-product strong { color: #2c3e50; }
+        .modal-product .price { color: #e74c3c; font-weight: bold; margin-top: 4px; }
+        .contact-list { list-style: none; }
+        .contact-list li {
+            display: flex; align-items: center; gap: 12px; padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+        .contact-list li:last-child { border-bottom: none; }
+        .contact-icon {
+            width: 38px; height: 38px; border-radius: 50%; background: #f0f4f8;
+            display: flex; align-items: center; justify-content: center; font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+        .contact-list a { color: #2c3e50; text-decoration: none; font-weight: 600; }
+        .contact-list a:hover { color: #3498db; }
+        .contact-list span.label { display: block; font-size: 0.8rem; color: #888; }
+        .modal-footer { padding: 0 22px 22px; }
+        .btn-call {
+            display: block; text-align: center; background: #2ecc71; color: white;
+            padding: 12px; border-radius: 6px; text-decoration: none; font-weight: bold;
+        }
+        .btn-call:hover { background: #27ae60; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes popIn { from { transform: scale(0.92); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo">
+        <img src="{% static 'images/logo-tt.webp' %}" alt="TT Diagnostics Logo" onerror="this.style.display='none'">
+        <div>
+            <h1>TT Diagnostics Company Limited</h1>
+            <p>Medical Diagnostic Solutions</p>
+        </div>
+    </div>
+
+    <nav>
+        <a href="{% url 'home' %}">หน้าแรก</a>
+        <a href="{% url 'products' %}">สินค้า</a>
+        <a href="{% url 'about' %}">เกี่ยวกับเรา</a>
+        <a href="{% url 'contact' %}">ติดต่อเรา</a>
+        {% if user.is_authenticated and user.is_staff %}
+            <a href="{% url 'admin_add_product' %}" style="background: #2ecc71; padding: 6px 14px; border-radius: 6px;">+ เพิ่มสินค้า</a>
+            <a href="/admin/" style="background: #3498db; padding: 6px 14px; border-radius: 6px;">ระบบแอดมิน ({{ user.username }})</a>
+            <a href="{% url 'admin_logout' %}" style="color: #e74c3c;">ออกจากระบบ</a>
+        {% endif %}
+    </nav>
+</header>
+
+<section class="hero">
+    <h2>ยินดีต้อนรับสู่ร้านค้าของเรา</h2>
+    <p>อุปกรณ์การแพทย์และชุดตรวจคุณภาพสูง</p>
+</section>
+
+<main class="container" id="products">
+    <div class="product-grid">
+        
+        <div class="product-card">
+            <div class="product-image">
+                <img src="{% static 'images/covid19.png' %}" alt="COVID-19 Rapid Test" onerror="this.parentElement.innerText='COVID-19 Rapid Test'">
+            </div>
+            <h3 class="product-title">CTK Covid-19 Ag Rapid Test (20Test/Box)</h3>
+            <button class="btn-buy">ซื้อเลย</button>
+        </div>
+
+        <div class="product-card">
+            <div class="product-image">
+                <img src="{% static 'images/flu.png' %}" alt="Influenza A/B Rapid Test" onerror="this.parentElement.innerText='Influenza A/B Rapid Test'">
+            </div> 
+            <h3 class="product-title">CTK infuenza A/B Ag Rapid Test (20Test/Box)</h3>
+            <button class="btn-buy">ซื้อเลย</button>
+        </div>
+
+        <div class="product-card">
+            <div class="product-image">
+                <img src="{% static 'images/covid-flu.png' %}" alt="COVID-19+Influenza Rapid Test" onerror="this.parentElement.innerText='COVID-19 + Influenza Rapid Test'">
+            </div>
+            <h3 class="product-title">CTK COVID-19 + Influenza A/B Ag Rapid Test (20Test/Box)</h3>
+            <button class="btn-buy">ซื้อเลย</button>
+        </div>
+
+        <div class="product-card">
+            <div class="product-image">
+                <img src="{% static 'images/leptospira.png' %}" alt="Leptospira Rapid Test" onerror="this.parentElement.innerText='Leptospira Rapid Test'">
+            </div>
+            <h3 class="product-title">CTK Leptospira IgG/IgM Rapid Test (30Test/Box)</h3>
+            <button class="btn-buy">ซื้อเลย</button>
+        </div>
+
+        <div class="product-card">
+            <div class="product-image">
+                <img src="{% static 'images/dengue-ns1.png' %}" alt="Dengue NS1 Rapid Test" onerror="this.parentElement.innerText='Dengue NS1 Rapid Test'">
+            </div>
+            <h3 class="product-title">CTK Dengue NS1 Ag Rapid Test (30Test/Box)</h3>
+            <button class="btn-buy">ซื้อเลย</button>
+        </div>
+
+        <div class="product-card">
+            <div class="product-image">
+                <img src="{% static 'images/denguecombo.png' %}" alt="Dengue IgG/IgM Combo Rapid Test" onerror="this.parentElement.innerText='Dengue Combo Rapid Test'">
+            </div>
+            <h3 class="product-title">CTK Dengue IgG/IgM Rapid Test (30Test/Box)</h3>
+            <button class="btn-buy">ซื้อเลย</button>
+        </div>
+
+        <div class="product-card">
+            <div class="product-image">
+                <img src="{% static 'images/hav.png' %}" alt="HAV IgG/IgM Rapid Test" onerror="this.parentElement.innerText='HAV Rapid Test'">
+            </div>
+            <h3 class="product-title">CTK HAv IgG/IgM Rapid Test (30Test/Box)</h3>
+            <button class="btn-buy">ซื้อเลย</button>
+        </div>
+
+        <div class="product-card">
+            <div class="product-image">
+                <img src="{% static 'images/sar-cov-2.png' %}" alt="SAR-CoV-2 Ag Rapid Test" onerror="this.parentElement.innerText='SAR-CoV-2 Ag'">
+            </div>
+            <h3 class="product-title">Flowflex SAR-CoV-2 Ag (25Test/Box)</h3>
+            <button class="btn-buy">ซื้อเลย</button>
+        </div>
+
+        <div class="product-card">
+            <div class="product-image">
+                <img src="{% static 'images/sar-cov-flucombo.png' %}" alt="SAR-CoV-2 & Influenza A/B Ag Combo Rapid Test" onerror="this.parentElement.innerText='SAR-CoV-2 & Flu Combo'">
+            </div>
+            <h3 class="product-title">Flowflex SAR-CoV-2 & Influenza A/B Ag Rapid Test (25Test/Box)</h3>
+            <button class="btn-buy">ซื้อเลย</button>
+        </div>
+
+        <div class="product-card">
+            <div class="product-image">
+                <img src="{% static 'images/rsv.png' %}" alt="RSV Ag Rapid Test" onerror="this.parentElement.innerText='RSV Ag Rapid Test'">
+            </div>
+            <h3 class="product-title">Flowflex Respiratory Syncytial Virus Ag Rapid Test (25Test/Box)</h3>
+            <button class="btn-buy">ซื้อเลย</button>
+        </div>
+
+        <div class="product-card">
+            <div class="product-image">
+                <img src="{% static 'images/ffdengue.png' %}" alt="Dengue NS1 Ag Rapid Test" onerror="this.parentElement.innerText='Dengue NS1 Ag'">
+            </div>
+            <h3 class="product-title">Flowflex Dengue NS1 Ag Rapid Test (25Test/Box)</h3>
+            <button class="btn-buy">ซื้อเลย</button>
+        </div>
+
+        <div class="product-card">
+            <div class="product-image">
+                <img src="{% static 'images/ffdengue-IgG-IgM.png' %}" alt="Dengue IgG/Igm Rapid Test" onerror="this.parentElement.innerText='Dengue IgG/IgM'">
+            </div>
+            <h3 class="product-title">Flowflex Dengue IgG/IgM Rapid Test (25Test/Box)</h3>
+            <button class="btn-buy">ซื้อเลย</button>
+        </div>
+
+        <div class="product-card">
+            <div class="product-image">
+                <img src="{% static 'images/ffdengue-ns1combo.png' %}" alt="Dengue NS1 & IgG/IgM Combo Rapid Test" onerror="this.parentElement.innerText='Dengue NS1 Combo'">
+            </div>
+            <h3 class="product-title">Flowflex Dengue NS1 & IgG/IgM Combo Rapid Test (25Test/Box)</h3>
+            <button class="btn-buy">ซื้อเลย</button>
+        </div>
+
+        <div class="product-card">
+            <div class="product-image">
+                <img src="{% static 'images/hbsag.png' %}" alt="HBsAg Rapid Test" onerror="this.parentElement.innerText='HBsAg Rapid Test'">
+            </div>
+            <h3 class="product-title">AssureTech HBsAg Rapid Test (40Test/Box)</h3>
+            <button class="btn-buy">ซื้อเลย</button>
+        </div>
+
+        <div class="product-card">
+            <div class="product-image">
+                <img src="{% static 'images/hcv.png' %}" alt="HCV Rapid Test" onerror="this.parentElement.innerText='HCV Rapid Test'">
+            </div>
+            <h3 class="product-title">AssureTech HCV Rapid Test (40Test/Box)</h3>
+            <button class="btn-buy">ซื้อเลย</button>
+        </div>
+
+        <div class="product-card">
+            <div class="product-image">
+                <img src="{% static 'images/fob.png' %}" alt="Faecal Occult Blood Rapid Test" onerror="this.parentElement.innerText='FOB Rapid Test 50'">
+            </div>
+            <h3 class="product-title">AssureTech Faecal Occult Blood Rapid Test cut-off 50 (25Test/Box)</h3>
+            <button class="btn-buy">ซื้อเลย</button>
+        </div>
+
+        <div class="product-card">
+            <div class="product-image">
+                <img src="{% static 'images/fob.png' %}" alt="Faecal Occult Blood Rapid Test" onerror="this.parentElement.innerText='FOB Rapid Test 100'">
+            </div>
+            <h3 class="product-title">AssureTech Faecal Occult Blood Rapid Test cut-off 100 (25Test/Box)</h3>
+            <button class="btn-buy">ซื้อเลย</button>
+        </div>
+
+        <div class="product-card">
+            <div class="product-image">
+                <img src="{% static 'images/hcv-hbscombo.png' %}" alt="Combo HCV/HBsAg Rapid Test" onerror="this.parentElement.innerText='Combo HCV/HBsAg'">
+            </div>
+            <h3 class="product-title">AssureTech Combo HCV/HBsAg Rapid Test (25Test/Box)</h3>
+            <button class="btn-buy">ซื้อเลย</button>
+        </div>
+
+        <div class="product-card">
+            <div class="product-image">
+                <img src="{% static 'images/bcsyphilis.png' %}" alt="Syphilis Rapid Test" onerror="this.parentElement.innerText='Syphilis Rapid Test'">
+            </div>
+            <h3 class="product-title">BlueCross Syphilis Rapid Test (100Test/Box)</h3>
+            <button class="btn-buy">ซื้อเลย</button>
+        </div>
+
+        <div class="product-card">
+            <div class="product-image">
+                <img src="{% static 'images/bchbsag.png' %}" alt="HBsAg Rapid Test" onerror="this.parentElement.innerText='HBsAg Rapid Test'">
+            </div>
+            <h3 class="product-title">BlueCross HBsAg Rapid Test (25Test/Box)</h3>
+            <button class="btn-buy">ซื้อเลย</button>
+        </div>
+
+    </div>
+</main>
+
+<footer style="display: flex; justify-content: space-between; align-items: center; padding: 20px 40px; flex-wrap: wrap; gap: 15px;">
+    <p style="margin: 0;">&copy; 2026 TT Diagnostics Company Limited. All rights reserved.</p>
+    <div>
+        {% if user.is_authenticated and user.is_staff %}
+            <a href="{% url 'admin_add_product' %}" style="color: #2ecc71; text-decoration: none; font-size: 13.5px; display: inline-flex; align-items: center; gap: 6px;">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: #f39c12;">
+                    <circle cx="7.5" cy="15.5" r="5.5"></circle>
+                    <path d="m21 2-9.6 9.6"></path>
+                    <path d="m15.5 7.5 2.5 2.5"></path>
+                    <path d="m18 5 2.5 2.5"></path>
+                </svg>
+                <span>ระบบแอดมิน ({{ user.username }})</span>
+            </a>
+        {% else %}
+            <a href="{% url 'admin_login' %}" style="color: #cbd5e1; text-decoration: none; font-size: 13.5px; display: inline-flex; align-items: center; gap: 6px; background: rgba(255,255,255,0.08); padding: 6px 12px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.15);">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: #f39c12;">
+                    <circle cx="7.5" cy="15.5" r="5.5"></circle>
+                    <path d="m21 2-9.6 9.6"></path>
+                    <path d="m15.5 7.5 2.5 2.5"></path>
+                    <path d="m18 5 2.5 2.5"></path>
+                </svg>
+                <span>เข้าสู่ระบบแอดมิน</span>
+            </a>
+        {% endif %}
+    </div>
+</footer>
+
+<!-- Contact Modal -->
+<div class="modal-overlay" id="contact-modal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-labelledby="contact-modal-title">
+        <div class="modal-header">
+            <h3 id="contact-modal-title">ติดต่อสั่งซื้อสินค้า</h3>
+            <button class="modal-close" id="contact-modal-close" aria-label="ปิด">&times;</button>
+        </div>
+        <div class="modal-body">
+            <div class="modal-product">
+                <small>สินค้าที่เลือก</small>
+                <strong id="modal-product-name"></strong>
+            </div>
+            <ul class="contact-list">
+                <li>
+                    <div class="contact-icon">📞</div>
+                    <div><span class="label">โทรศัพท์ (ติดต่อสั่งซื้อ)</span><a href="tel:0942781117">094-278-1117</a> (นุช)<br><a href="tel:0619585460">061-958-5460</a> (ชมพู่)</div>
+                </li>
+                <li>
+                    <div class="contact-icon">✉️</div>
+                    <div><span class="label">อีเมล</span><a href="mailto:ttdiag2025@gmail.com">ttdiag2025@gmail.com</a></div>
+                </li>
+                <li>
+                    <div class="contact-icon">🚚</div>
+                    <div><span class="label">ที่อยู่จัดส่งสินค้า</span>บริษัท ทีที ไดแอกโนสติกส์ จำกัด<br>599/294 หมู่ 10 ต.ขามใหญ่ อ.เมือง จ.อุบลราชธานี 34000</div>
+                </li>
+                <li>
+                    <div class="contact-icon">🧾</div>
+                    <div><span class="label">ที่อยู่เปิดบิล / ใบกำกับภาษี</span>บริษัท ทีที ไดแอกโนสติกส์ จำกัด (สำนักงานใหญ่)<br>599/294 หมู่ 10 ต.ขามใหญ่ อ.เมือง จ.อุบลราชธานี 34000<br>เลขประจำตัวผู้เสียภาษี: 0345568003952<br>โทร: <a href="tel:0625958589">062-595-8589</a></div>
+                </li>
+                <li>
+                    <div class="contact-icon">🕘</div>
+                    <div><span class="label">เวลาทำการ</span>จันทร์ - ศุกร์ 08:30 - 17:30 น.</div>
+                </li>
+            </ul>
+        </div>
+        <div class="modal-footer">
+            <a class="btn-call" id="modal-call-btn" href="tel:0942781117">📞 โทรสั่งซื้อเลย</a>
+        </div>
+    </div>
+</div>
+
+<script>
+    (function () {
+        const modal = document.getElementById('contact-modal');
+        const nameEl = document.getElementById('modal-product-name');
+
+        function openModal(card) {
+            nameEl.textContent = card.querySelector('.product-title').textContent;
+            modal.classList.add('show');
+            modal.setAttribute('aria-hidden', 'false');
+        }
+        function closeModal() {
+            modal.classList.remove('show');
+            modal.setAttribute('aria-hidden', 'true');
+        }
+
+        document.querySelectorAll('.btn-buy').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                openModal(btn.closest('.product-card'));
+            });
+        });
+        document.getElementById('contact-modal-close').addEventListener('click', closeModal);
+        modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeModal(); });
+    })();
+</script>
+
+</body>
+</html>

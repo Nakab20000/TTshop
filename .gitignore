@@ -35,3 +35,7 @@ htmlcov/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Backup of the old nested store/.git repo
+_store_git_backup/
+

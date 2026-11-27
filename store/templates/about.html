@@ -1,0 +1,320 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}เกี่ยวกับเรา - TT Diagnostics Company Limited{% endblock %}
+
+{% block extra_head %}
+<style>
+    .page-banner {
+        background: linear-gradient(135deg, rgba(44, 62, 80, 0.75) 0%, rgba(52, 152, 219, 0.7) 100%),
+                    url("{% static 'images/banner-tt.webp' %}") center/cover no-repeat;
+        color: white;
+        padding: 50px 20px;
+        text-align: center;
+    }
+
+    .page-banner h2 {
+        font-size: 2.2rem;
+        font-weight: 700;
+        margin-bottom: 10px;
+    }
+
+    .page-banner p {
+        font-size: 1.1rem;
+        opacity: 0.9;
+        font-weight: 300;
+        max-width: 700px;
+        margin: 0 auto;
+    }
+
+    .container {
+        max-width: 1100px;
+        margin: 40px auto 70px;
+        padding: 0 20px;
+    }
+
+    .about-card {
+        background: white;
+        border-radius: 16px;
+        padding: 40px;
+        box-shadow: var(--shadow);
+        border: 1px solid var(--border);
+        margin-bottom: 30px;
+    }
+
+    .section-title {
+        font-size: 22px;
+        font-weight: 700;
+        color: var(--primary);
+        margin-bottom: 16px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .section-title svg {
+        color: var(--accent);
+    }
+
+    .about-text {
+        font-size: 15.5px;
+        line-height: 1.8;
+        color: #475569;
+        margin-bottom: 20px;
+    }
+
+    .vision-mission-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+        margin: 32px 0;
+    }
+
+    .vm-box {
+        background: #f8fafc;
+        border: 1.5px solid #e2e8f0;
+        border-radius: 12px;
+        padding: 28px;
+        position: relative;
+    }
+
+    .vm-box::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        border-radius: 12px 12px 0 0;
+        background: #3498db;
+    }
+
+    .vm-box.mission::before {
+        background: #2ecc71;
+    }
+
+    .vm-box h3 {
+        font-size: 18px;
+        color: var(--primary);
+        margin-bottom: 12px;
+        font-weight: 600;
+    }
+
+    .vm-box p {
+        font-size: 14.5px;
+        color: #64748b;
+        line-height: 1.7;
+    }
+
+    /* Core Values */
+    .values-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 20px;
+        margin-top: 20px;
+    }
+
+    .value-item {
+        background: #ffffff;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 20px;
+        text-align: center;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+    }
+
+    .value-icon {
+        width: 48px;
+        height: 48px;
+        background: #e0f2fe;
+        color: #0284c7;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 12px;
+    }
+
+    .value-item h4 {
+        font-size: 16px;
+        color: var(--primary);
+        margin-bottom: 6px;
+    }
+
+    .value-item p {
+        font-size: 13px;
+        color: #64748b;
+        line-height: 1.6;
+    }
+
+    /* Partner Brands */
+    .brand-list-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 16px;
+        margin-top: 20px;
+    }
+
+    .brand-card {
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 10px;
+        padding: 20px;
+        text-align: center;
+    }
+
+    .brand-card h4 {
+        font-size: 16px;
+        color: var(--primary);
+        margin-bottom: 4px;
+        font-weight: 700;
+    }
+
+    .brand-card p {
+        font-size: 12.5px;
+        color: #64748b;
+    }
+
+    @media (max-width: 768px) {
+        .vision-mission-grid {
+            grid-template-columns: 1fr;
+        }
+        .about-card {
+            padding: 24px;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="page-banner">
+    <h2>เกี่ยวกับเรา (About Us)</h2>
+    <p>TT Diagnostics Company Limited ผู้เชี่ยวชาญด้านชุดตรวจวินิจฉัยและอุปกรณ์การแพทย์ระดับมืออาชีพ</p>
+</div>
+
+<div class="container">
+    <!-- Company Profile -->
+    <div class="about-card">
+        <h3 class="section-title">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 21h18"></path>
+                <path d="M5 21V7l8-4v18"></path>
+                <path d="M19 21V11l-6-3"></path>
+                <path d="M9 9h1"></path>
+                <path d="M9 13h1"></path>
+                <path d="M9 17h1"></path>
+            </svg>
+            บริษัท ทีที ไดแอคโนสติคส์ จำกัด (TT Diagnostics Co., Ltd.)
+        </h3>
+        <p class="about-text">
+            <strong>TT Diagnostics Company Limited</strong> เป็นผู้นำเข้าและจัดจำหน่ายชุดตรวจวินิจฉัยโรคทางการแพทย์ (In Vitro Diagnostics: IVD) เครื่องมือแพทย์ และอุปกรณ์สำหรับห้องปฏิบัติการทางการแพทย์ชั้นนำในประเทศไทย เรามุ่งมั่นคัดสรรผลิตภัณฑ์ที่มีความแม่นยำสูง รวดเร็ว และได้รับมาตรฐานการรับรองในระดับสากล เช่น CE-IVD, ISO 13485 และผ่านการขึ้นทะเบียนจากสำนักงานคณะกรรมการอาหารและยา (อย. ประเทศไทย)
+        </p>
+        <p class="about-text">
+            ด้วยประสบการณ์และการร่วมมือกับผู้ผลิตชั้นนำระดับโลก เราได้รับความไว้วางใจจากโรงพยาบาลรัฐ โรงพยาบาลเอกชน คลินิกเวชกรรม และห้องปฏิบัติการตรวจวิเคราะห์โรคทั่วประเทศ ในการส่งมอบชุดตรวจคุณภาพ เช่น ชุดตรวจไวรัสระบบทางเดินหายใจ (COVID-19, Influenza, RSV), ชุดตรวจโรคติดเชื้อ (Dengue, Leptospirosis, Syphilis), ชุดตรวจไวรัสตับอักเสบ (Hepatitis A/B/C) และชุดตรวจคัดกรองมะเร็งลำไส้ใหญ่ (FOB)
+        </p>
+
+        <!-- Vision and Mission -->
+        <div class="vision-mission-grid">
+            <div class="vm-box">
+                <h3>วิสัยทัศน์ (Vision)</h3>
+                <p>เป็นผู้นำด้านการจัดจำหน่ายชุดตรวจวินิจฉัยทางการแพทย์ที่ได้รับความไว้วางใจสูงสุดในประเทศไทย ด้วยคุณภาพ ความแม่นยำ และการบริการที่เป็นเลิศเพื่อสนับสนุนการดูแลรักษาสุขภาพของประชาชน</p>
+            </div>
+
+            <div class="vm-box mission">
+                <h3>พันธกิจ (Mission)</h3>
+                <p>มุ่งมั่นคัดสรรนวัตกรรมและเทคโนโลยีการตรวจวินิจฉัยที่ทันสมัย มีความเที่ยงตรงสูง จัดส่งรวดเร็วตรงเวลา พร้อมทั้งให้คำปรึกษาและบริการหลังการขายอย่างมืออาชีพแก่บุคลากรทางการแพทย์</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Core Values -->
+    <div class="about-card">
+        <h3 class="section-title">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polygon points="12 6 12 12 16 14"></polygon>
+            </svg>
+            ค่านิยมและมาตรฐานการดำเนินงาน
+        </h3>
+        <div class="values-grid">
+            <div class="value-item">
+                <div class="value-icon">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                </div>
+                <h4>ความแม่นยำสูง (Accuracy)</h4>
+                <p>ชุดตรวจทุกรุ่นผ่านการทดสอบค่าความไว (Sensitivity) และความจำเพาะ (Specificity) ตามเกณฑ์สากล</p>
+            </div>
+
+            <div class="value-item">
+                <div class="value-icon" style="background: #dcfce7; color: #16a34a;">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                    </svg>
+                </div>
+                <h4>มาตรฐานรับรอง (Certified)</h4>
+                <p>ผ่านการรับรอง ISO 13485, CE Mark และจดแจ้ง อย. ถูกต้องตามกฎหมายเครื่องมือแพทย์</p>
+            </div>
+
+            <div class="value-item">
+                <div class="value-icon" style="background: #fef3c7; color: #d97706;">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="1" y="3" width="15" height="13"></rect>
+                        <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
+                        <circle cx="5.5" cy="18.5" r="2.5"></circle>
+                        <circle cx="18.5" cy="18.5" r="2.5"></circle>
+                    </svg>
+                </div>
+                <h4>ควบคุมการจัดเก็บ (Temperature Control)</h4>
+                <p>ระบบคลังสินค้าและการจัดส่งที่ควบคุมอุณหภูมิ เพื่อรักษาประสิทธิภาพของน้ำยาและตลับตรวจ</p>
+            </div>
+
+            <div class="value-item">
+                <div class="value-icon" style="background: #fae8ff; color: #9333ea;">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="9" cy="7" r="4"></circle>
+                        <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                        <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                    </svg>
+                </div>
+                <h4>บริการผู้เชี่ยวชาญ (Expert Support)</h4>
+                <p>ทีมงานนักเทคนิคการแพทย์พร้อมตอบข้อซักถามและให้คำแนะนำทางเทคนิคอย่างต่อเนื่อง</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Partner Brands -->
+    <div class="about-card">
+        <h3 class="section-title">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+                <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+            </svg>
+            แบรนด์คู่ค้าและผู้ผลิตระดับสากล
+        </h3>
+        <p class="about-text">
+            เราคัดสรรผลิตภัณฑ์คุณภาพจากแบรนด์ผู้ผลิตเครื่องมือแพทย์และชุดตรวจวินิจฉัยชั้นนำของโลก ได้แก่:
+        </p>
+        <div class="brand-list-grid">
+            <div class="brand-card">
+                <h4>CTK Biotech</h4>
+                <p>ผู้นำด้านชุดตรวจ Rapid Test และ ELISA มาตรฐานระดับโลกจากสหรัฐอเมริกา</p>
+            </div>
+            <div class="brand-card">
+                <h4>Flowflex / Acon</h4>
+                <p>แบรนด์ชุดตรวจวินิจฉัยโรคติดเชื้อทางเดินหายใจที่ได้รับความนิยมสูง</p>
+            </div>
+            <div class="brand-card">
+                <h4>AssureTech</h4>
+                <p>ผู้ผลิตชุดตรวจคัดกรองไวรัสตับอักเสบและสารบ่งชี้มะเร็งคุณภาพสูง</p>
+            </div>
+            <div class="brand-card">
+                <h4>BlueCross</h4>
+                <p>ชุดตรวจคัดกรองทางคลินิกที่ผ่านการทดสอบทางห้องปฏิบัติการอย่างเข้มงวด</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
