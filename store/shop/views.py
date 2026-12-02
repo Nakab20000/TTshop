@@ -1,8 +1,8 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth import authenticate, login as auth_login, logout as auth_logout
 from django.contrib import messages
-from .models import Product, ContactMessage
-from .forms import ProductForm
+from .models import Category, Product, ContactMessage
+from .forms import CategoryForm, ProductForm
 
 # View 1: หน้าแรก (Home) -> /
 def home_view(request):
@@ -16,15 +16,20 @@ def home_view(request):
 # View 2: หน้าสินค้าทั้งหมด (Products) -> /products/
 def products_view(request):
     query = request.GET.get('q', '').strip()
+    selected_category_id = request.GET.get('category', '').strip()
 
-    db_products = Product.objects.filter(is_active=True)
+    db_products = Product.objects.filter(is_active=True).select_related('category')
     if query:
         db_products = db_products.filter(name__icontains=query)
+    if selected_category_id.isdigit():
+        db_products = db_products.filter(category_id=int(selected_category_id))
 
     context = {
         'current_page': 'products',
         'db_products': db_products,
+        'categories': Category.objects.all(),
         'query': query,
+        'selected_category_id': selected_category_id,
         'total_count': db_products.count(),
     }
     return render(request, 'products.html', context)
@@ -110,7 +115,22 @@ def admin_add_product_view(request):
         messages.error(request, 'คุณไม่มีสิทธิ์เข้าถึงส่วนนี้ (สำหรับแอดมินเท่านั้น)')
         return redirect('home')
 
-    if request.method == 'POST':
+    category_form = CategoryForm()
+    if request.method == 'POST' and request.POST.get('action') == 'delete_category':
+        category = get_object_or_404(Category, pk=request.POST.get('category_id'))
+        name = category.name
+        category.delete()
+        messages.success(request, f'ลบหมวดหมู่ "{name}" เรียบร้อยแล้ว')
+        return redirect('admin_add_product')
+    elif request.method == 'POST' and request.POST.get('action') == 'add_category':
+        category_form = CategoryForm(request.POST)
+        if category_form.is_valid():
+            category = category_form.save()
+            messages.success(request, f'เพิ่มหมวดหมู่ "{category.name}" เรียบร้อยแล้ว')
+            return redirect('admin_add_product')
+        form = ProductForm()
+        messages.error(request, 'กรุณาตรวจสอบชื่อหมวดหมู่')
+    elif request.method == 'POST':
         form = ProductForm(request.POST, request.FILES)
         if form.is_valid():
             product = form.save()
@@ -119,7 +139,7 @@ def admin_add_product_view(request):
         else:
             messages.error(request, 'เกิดข้อผิดพลาด กรุณาตรวจสอบข้อมูลที่กรอก')
     else:
-        form = ProductForm(initial={'stock': 10, 'is_active': True})
+        form = ProductForm(initial={'is_active': True})
 
     products = Product.objects.all().order_by('-created_at')
     total_products = products.count()
@@ -127,9 +147,41 @@ def admin_add_product_view(request):
 
     return render(request, 'admin_add_product.html', {
         'form': form,
+        'category_form': category_form,
+        'categories': Category.objects.all(),
         'products': products,
         'total_products': total_products,
         'active_products': active_products,
+    })
+
+
+def admin_edit_product_view(request, product_id):
+    if not request.user.is_authenticated:
+        return redirect(f"/admin-login/?next={request.path}")
+    if not (request.user.is_staff or request.user.is_superuser):
+        messages.error(request, 'คุณไม่มีสิทธิ์เข้าถึงส่วนนี้ (สำหรับแอดมินเท่านั้น)')
+        return redirect('home')
+
+    product = get_object_or_404(Product, pk=product_id)
+    if request.method == 'POST':
+        form = ProductForm(request.POST, request.FILES, instance=product)
+        if form.is_valid():
+            form.save()
+            messages.success(request, f'แก้ไขสินค้า "{product.name}" เรียบร้อยแล้ว')
+            return redirect('admin_add_product')
+        messages.error(request, 'เกิดข้อผิดพลาด กรุณาตรวจสอบข้อมูลที่กรอก')
+    else:
+        form = ProductForm(instance=product)
+
+    products = Product.objects.all().order_by('-created_at')
+    return render(request, 'admin_add_product.html', {
+        'form': form,
+        'editing_product': product,
+        'category_form': CategoryForm(),
+        'categories': Category.objects.all(),
+        'products': products,
+        'total_products': products.count(),
+        'active_products': products.filter(is_active=True).count(),
     })
 
 def admin_delete_product_view(request, product_id):

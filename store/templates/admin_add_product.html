@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>เพิ่มสินค้า - ระบบจัดการผู้ดูแลระบบ TT Diagnostics</title>
+    <title>{% if editing_product %}แก้ไขสินค้า{% else %}เพิ่มสินค้าใหม่{% endif %} - TT Diagnostics</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -523,6 +523,20 @@
             color: #dc2626;
         }
 
+        .btn-edit {
+            display: inline-block;
+            margin-right: 6px;
+            padding: 6px 10px;
+            border-radius: 6px;
+            background: #dbeafe;
+            color: #1d4ed8;
+            text-decoration: none;
+            font-size: 12.5px;
+            font-weight: 500;
+        }
+
+        .btn-edit:hover { background: #bfdbfe; }
+
         .btn-delete {
             background: #fee2e2;
             color: #dc2626;
@@ -692,11 +706,11 @@
                         <line x1="12" y1="5" x2="12" y2="19"></line>
                         <line x1="5" y1="12" x2="19" y2="12"></line>
                     </svg>
-                    เพิ่มสินค้าใหม่
+                    {% if editing_product %}แก้ไขสินค้า: {{ editing_product.name }}{% else %}เพิ่มสินค้าใหม่{% endif %}
                 </h3>
             </div>
             <div class="card-body">
-                <form method="POST" action="{% url 'admin_add_product' %}" enctype="multipart/form-data">
+                <form method="POST" action="{% if editing_product %}{% url 'admin_edit_product' editing_product.id %}{% else %}{% url 'admin_add_product' %}{% endif %}" enctype="multipart/form-data">
                     {% csrf_token %}
 
                     <div class="form-group">
@@ -707,24 +721,11 @@
                         {% endif %}
                     </div>
 
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label for="id_price">ราคา (บาท) <span class="required">*</span></label>
-                            {{ form.price }}
-                            {% if form.price.errors %}
-                                <small style="color: var(--danger);">{{ form.price.errors }}</small>
-                            {% endif %}
-                        </div>
-
-                        <div class="form-group">
-                            <label for="id_stock">จำนวนสต็อก <span class="required">*</span></label>
-                            {{ form.stock }}
-                            {% if form.stock.errors %}
-                                <small style="color: var(--danger);">{{ form.stock.errors }}</small>
-                            {% endif %}
-                        </div>
+                    <div class="form-group">
+                        <label for="id_category">หมวดหมู่</label>
+                        {{ form.category }}
+                        {% if form.category.errors %}<small style="color: var(--danger);">{{ form.category.errors }}</small>{% endif %}
                     </div>
-
                     <div class="form-group">
                         <label for="id_description">รายละเอียดสินค้า</label>
                         {{ form.description }}
@@ -763,9 +764,43 @@
                             <polyline points="17 21 17 13 7 13 7 21"></polyline>
                             <polyline points="7 3 7 8 15 8"></polyline>
                         </svg>
-                        <span>บันทึกสินค้าใหม่</span>
+                        <span>{% if editing_product %}บันทึกแก้ไขสินค้า{% else %}บันทึกสินค้าใหม่{% endif %}</span>
                     </button>
                 </form>
+            </div>
+        </div>
+
+        <div class="card" style="margin-bottom: 24px;">
+            <div class="card-header"><h3>จัดการหมวดหมู่สินค้า</h3></div>
+            <div class="card-body">
+                <form method="POST" action="{% url 'admin_add_product' %}" class="category-form">
+                    {% csrf_token %}
+                    <input type="hidden" name="action" value="add_category">
+                    <div class="form-group">
+                        {{ category_form.name.label_tag }}
+                        {{ category_form.name }}
+                        {% if category_form.name.errors %}<small style="color: var(--danger);">{{ category_form.name.errors }}</small>{% endif %}
+                    </div>
+                    <button type="submit" class="btn-submit">เพิ่มหมวดหมู่</button>
+                </form>
+                {% if categories %}
+                    <div style="margin-top: 18px;">
+                        <p style="margin-bottom: 10px; color: var(--text-muted);">หมวดหมู่ที่มี:</p>
+                        <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+                            {% for category in categories %}
+                                <div style="display: flex; align-items: center; gap: 10px; padding: 8px 12px; border: 1px solid var(--border); border-radius: 8px; background: #f8fafc;">
+                                    <span>{{ category.name }}</span>
+                                    <form method="POST" action="{% url 'admin_add_product' %}" onsubmit="return confirm('?????????? '{{ category.name }}'? ??????????????????? ??????????????????');">
+                                        {% csrf_token %}
+                                        <input type="hidden" name="action" value="delete_category">
+                                        <input type="hidden" name="category_id" value="{{ category.id }}">
+                                        <button type="submit" class="btn-delete" title="ลบ {{ category.name }}">ลบ</button>
+                                    </form>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                {% endif %}
             </div>
         </div>
 
@@ -792,8 +827,7 @@
                                 <tr>
                                     <th style="width: 70px;">รูป</th>
                                     <th>ชื่อสินค้า</th>
-                                    <th>ราคา</th>
-                                    <th>สต็อก</th>
+                                    <th>หมวดหมู่ </th>
                                     <th>สถานะ</th>
                                     <th style="text-align: right;">จัดการ</th>
                                 </tr>
@@ -814,12 +848,7 @@
                                                 <span class="product-date">เพิ่มเมื่อ {{ product.created_at|date:"d M Y H:i" }}</span>
                                             </div>
                                         </td>
-                                        <td style="font-weight: 600; color: #0284c7;">
-                                            {{ product.price|floatformat:2 }} ฿
-                                        </td>
-                                        <td>
-                                            <span style="font-weight: 500;">{{ product.stock }} ชิ้น</span>
-                                        </td>
+                                        <td>{{ product.category|default:"-" }}</td>
                                         <td>
                                             {% if product.is_active %}
                                                 <span class="badge badge-active">เปิดขาย</span>
@@ -828,6 +857,7 @@
                                             {% endif %}
                                         </td>
                                         <td style="text-align: right;">
+                                            <a class="btn-edit" href="{% url 'admin_edit_product' product.id %}">แก้ไขสินค้า</a>
                                             <form method="POST" action="{% url 'admin_delete_product' product.id %}" style="display: inline;" onsubmit="return confirm('คุณแน่ใจหรือไม่ว่าต้องการลบสินค้า \'{{ product.name }}\'?');">
                                                 {% csrf_token %}
                                                 <button type="submit" class="btn-delete" title="ลบสินค้า">

@@ -247,8 +247,14 @@
                 >
                 <button type="submit" class="btn-search">ค้นหา</button>
             </div>
-
         </form>
+        <div class="filter-tags" aria-label="หมวดหมู่">
+            <span class="filter-label">หมวดหมู่:</span>
+            <a class="filter-pill {% if not selected_category_id %}active{% endif %}" href="?q={{ query|urlencode }}">ทุกหมวดหมู่</a>
+            {% for category in categories %}
+                <a class="filter-pill {% if selected_category_id == category.id|stringformat:"s" %}active{% endif %}" href="?{% if query %}q={{ query|urlencode }}&amp;{% endif %}category={{ category.id }}">{{ category.name }}</a>
+            {% endfor %}
+        </div>
     </div>
 
     <div class="results-count">
@@ -266,6 +272,7 @@
                         <div style="padding: 20px; font-size: 13px; color: #94a3b8;">{{ product.name }}</div>
                     {% endif %}
                 </div>
+                {% if product.category %}<p class="product-desc">หมวดหมู่: {{ product.category }}</p>{% endif %}
                 <h3 class="product-title">{{ product.name }}</h3>
                 <p class="product-desc">{{ product.description|default:""|truncatewords:15 }}</p>
                 <button type="button" class="btn-buy">สั่งซื้อ / สอบถาม</button>
